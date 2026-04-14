@@ -1,0 +1,541 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter:wght@300;400;500;600;700&family=Roboto+Mono:wght@300;400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        color-scheme: dark;
+        --brand: #448694;
+        --brand-light: #5a9fad;
+        --surface: #000000;
+        --surface-raised: #1B1C1D;
+        --surface-overlay: #111213;
+        --foreground: #ffffff;
+        --foreground-muted: rgba(255, 255, 255, 0.55);
+        --font-editorial: 'Cormorant', Georgia, serif;
+        --font-ui: 'Inter', ui-sans-serif, system-ui, sans-serif;
+        --font-data: 'Roboto Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    body {
+        @apply bg-black text-white antialiased;
+        font-family: var(--font-editorial);
+        font-size: 18px;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        font-family: var(--font-editorial);
+        font-weight: 400;
+        line-height: 0.98;
+    }
+
+    p,
+    li,
+    blockquote,
+    figcaption {
+        font-family: var(--font-editorial);
+    }
+
+    * {
+        @apply border-white/[0.08];
+    }
+
+    input,
+    textarea,
+    select,
+    option,
+    code,
+    kbd,
+    samp {
+        color: white;
+        font-family: var(--font-data);
+        font-size: 14px;
+    }
+
+    button {
+        font-family: inherit;
+    }
+
+    ::selection {
+        background: rgba(68, 134, 148, 0.4);
+        color: white;
+    }
+
+    /* Scrollbar styling */
+    ::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: #000;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: #333;
+        border-radius: 3px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: #448694;
+    }
+}
+
+@layer components {
+    /* Section label like [1] ——— интро */
+    .section-label {
+        @apply flex items-center gap-4 font-mono text-sm uppercase tracking-[0.3em] text-white/60;
+    }
+
+    .section-label::after {
+        content: '';
+        @apply block h-px flex-1 bg-white/15;
+    }
+
+    /* Brand button */
+    .btn-brand {
+        @apply inline-flex items-center justify-center rounded-full bg-brand px-7 py-3 font-serif text-lg font-medium text-white transition-all duration-300;
+    }
+
+    .btn-brand:hover {
+        @apply bg-brand-light shadow-[0_0_24px_rgba(68,134,148,0.35)];
+    }
+
+    /* Outline button */
+    .btn-outline {
+        @apply inline-flex items-center justify-center rounded-full border border-white/15 px-7 py-3 font-serif text-lg text-white/80 transition-all duration-300;
+    }
+
+    .btn-outline:hover {
+        @apply border-white/30 text-white;
+    }
+
+    /* Dark card */
+    .card {
+        @apply rounded-2xl border border-white/[0.08] bg-surface-raised p-6 transition-all duration-300;
+    }
+
+    .card:hover {
+        @apply border-white/15;
+    }
+
+    /* Glass card */
+    .card-glass {
+        @apply rounded-2xl border border-white/[0.08] bg-white/[0.03] p-6 backdrop-blur-sm;
+    }
+
+    /* Mono label (for small uppercase labels) */
+    .mono-label {
+        @apply font-mono text-xs uppercase tracking-[0.3em] text-white/50;
+    }
+
+    /* Brand mono label */
+    .mono-label-brand {
+        @apply font-mono text-xs uppercase tracking-[0.3em] text-brand;
+    }
+
+    /* Form input styled */
+    .input-styled {
+        @apply w-full rounded-xl border border-white/10 bg-white/[0.04] px-5 py-4 font-mono text-sm text-white placeholder-white/30 transition-all duration-200 focus:border-brand/50 focus:bg-white/[0.06] focus:outline-none focus:ring-1 focus:ring-brand/30;
+    }
+
+    /* Status badge base */
+    .badge {
+        @apply inline-flex items-center rounded-full px-3 py-1 font-mono text-xs font-medium;
+    }
+
+    /* ═══════════════════════════════════════════
+       ADMIN PANEL — Creative Command Center
+       ═══════════════════════════════════════════ */
+
+    /* Admin panel uses Inter for structure and utility UI. */
+    .admin-panel {
+        font-family: var(--font-ui);
+        font-size: 14px;
+    }
+
+    .admin-panel h1,
+    .admin-panel h2,
+    .admin-panel h3,
+    .admin-panel h4,
+    .admin-panel h5,
+    .admin-panel h6,
+    .admin-panel p,
+    .admin-panel li,
+    .admin-panel a,
+    .admin-panel button {
+        font-family: var(--font-ui);
+    }
+
+    .admin-panel h1,
+    .admin-panel h2,
+    .admin-panel h3,
+    .admin-panel h4,
+    .admin-panel h5,
+    .admin-panel h6 {
+        font-weight: 600;
+        line-height: 1.15;
+    }
+
+    .admin-panel input,
+    .admin-panel textarea,
+    .admin-panel select,
+    .admin-panel option,
+    .admin-panel code,
+    .admin-panel kbd,
+    .admin-panel samp {
+        font-family: var(--font-data);
+    }
+
+    /* Animated gradient border card */
+    .gradient-border {
+        position: relative;
+        border-radius: 1rem;
+        overflow: hidden;
+    }
+
+    .gradient-border::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        padding: 1px;
+        border-radius: inherit;
+        background: conic-gradient(
+            from var(--gradient-angle, 0deg),
+            transparent 40%,
+            rgba(68, 134, 148, 0.6) 50%,
+            transparent 60%
+        );
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        animation: rotate-gradient 4s linear infinite;
+        pointer-events: none;
+    }
+
+    .gradient-border:hover::before {
+        background: conic-gradient(
+            from var(--gradient-angle, 0deg),
+            transparent 30%,
+            rgba(68, 134, 148, 0.9) 50%,
+            transparent 70%
+        );
+    }
+
+    /* Noise texture overlay */
+    .noise-overlay {
+        position: relative;
+    }
+
+    .noise-overlay::after {
+        content: '';
+        position: fixed;
+        inset: 0;
+        opacity: 0.025;
+        z-index: 1;
+        pointer-events: none;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+        background-repeat: repeat;
+        background-size: 256px 256px;
+    }
+
+    /* Glow hover effect */
+    .glow-hover {
+        transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .glow-hover:hover {
+        box-shadow: 0 0 30px -5px rgba(68, 134, 148, 0.2),
+                    0 0 60px -15px rgba(68, 134, 148, 0.1);
+        border-color: rgba(68, 134, 148, 0.3) !important;
+    }
+
+    /* Stagger entrance animation */
+    .stagger-item {
+        opacity: 0;
+        transform: translateY(12px);
+        animation: stagger-in 0.5s ease-out forwards;
+    }
+
+    /* Admin sidebar nav item */
+    .admin-nav-item {
+        @apply flex items-center gap-3 rounded-xl px-4 py-3 text-sm transition-all duration-200;
+    }
+
+    .admin-nav-item:hover {
+        @apply bg-white/[0.05];
+    }
+
+    .admin-nav-item.active {
+        background: linear-gradient(135deg, rgba(68, 134, 148, 0.2) 0%, rgba(68, 134, 148, 0.05) 100%);
+        border: 1px solid rgba(68, 134, 148, 0.25);
+        box-shadow: 0 0 20px -5px rgba(68, 134, 148, 0.2);
+    }
+
+    /* Admin stat card */
+    .admin-stat-card {
+        @apply relative rounded-2xl bg-surface-raised p-6 transition-all duration-300;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .admin-stat-card:hover {
+        border-color: rgba(68, 134, 148, 0.3);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 32px -8px rgba(68, 134, 148, 0.15);
+    }
+
+    /* Command palette */
+    .command-palette-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(8px);
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        padding-top: 15vh;
+        animation: cmd-backdrop-in 0.15s ease-out;
+    }
+
+    .command-palette-panel {
+        width: 100%;
+        max-width: 560px;
+        border-radius: 1rem;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: #1B1C1D;
+        box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.6),
+                    0 0 80px -20px rgba(68, 134, 148, 0.15);
+        overflow: hidden;
+        animation: cmd-panel-in 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .command-palette-input {
+        width: 100%;
+        padding: 1rem 1.25rem;
+        border: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        background: transparent;
+        color: white;
+        font-family: 'Inter', sans-serif;
+        font-size: 15px;
+        outline: none;
+    }
+
+    .command-palette-input::placeholder {
+        color: rgba(255, 255, 255, 0.3);
+    }
+
+    .command-palette-item {
+        @apply flex items-center gap-3 px-5 py-3 text-sm transition-colors duration-100 cursor-pointer;
+        color: rgba(255, 255, 255, 0.7);
+    }
+
+    .command-palette-item:hover,
+    .command-palette-item.selected {
+        background: rgba(68, 134, 148, 0.12);
+        color: white;
+    }
+
+    .command-palette-item .icon {
+        @apply flex h-8 w-8 items-center justify-center rounded-lg;
+        background: rgba(255, 255, 255, 0.05);
+    }
+
+    .command-palette-item:hover .icon,
+    .command-palette-item.selected .icon {
+        background: rgba(68, 134, 148, 0.2);
+        color: #5a9fad;
+    }
+
+    /* Pulsing status dot */
+    .status-dot {
+        @apply relative inline-block h-2.5 w-2.5 rounded-full;
+    }
+
+    .status-dot::after {
+        content: '';
+        position: absolute;
+        inset: -3px;
+        border-radius: 50%;
+        border: 1.5px solid currentColor;
+        opacity: 0;
+        animation: pulse-ring 2s ease-out infinite;
+    }
+
+    .status-dot.active {
+        background: #34d399;
+        color: #34d399;
+    }
+
+    .status-dot.pending {
+        background: #fbbf24;
+        color: #fbbf24;
+    }
+
+    .status-dot.danger {
+        background: #f87171;
+        color: #f87171;
+    }
+
+    .status-dot.info {
+        background: #60a5fa;
+        color: #60a5fa;
+    }
+
+    /* Collapsible card */
+    .collapsible-body {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .collapsible-body.open {
+        grid-template-rows: 1fr;
+    }
+
+    .collapsible-body > div {
+        overflow: hidden;
+    }
+
+    /* Timeline */
+    .timeline-line {
+        position: relative;
+    }
+
+    .timeline-line::before {
+        content: '';
+        position: absolute;
+        left: 17px;
+        top: 0;
+        bottom: 0;
+        width: 1px;
+        background: linear-gradient(to bottom, rgba(68, 134, 148, 0.4), rgba(68, 134, 148, 0.05));
+    }
+
+    /* Toggle switch */
+    .toggle-switch {
+        @apply relative inline-flex h-6 w-11 cursor-pointer items-center rounded-full transition-colors duration-300;
+        background: rgba(255, 255, 255, 0.1);
+    }
+
+    .toggle-switch.on {
+        background: #448694;
+    }
+
+    .toggle-switch .toggle-knob {
+        @apply absolute h-5 w-5 rounded-full bg-white shadow-md transition-transform duration-300;
+        left: 2px;
+    }
+
+    .toggle-switch.on .toggle-knob {
+        transform: translateX(20px);
+    }
+
+    /* Section with gradient separator */
+    .admin-section-header {
+        @apply flex items-center gap-3 mb-6;
+    }
+
+    .admin-section-header .icon-box {
+        @apply flex h-10 w-10 items-center justify-center rounded-xl;
+        background: linear-gradient(135deg, rgba(68, 134, 148, 0.2), rgba(68, 134, 148, 0.05));
+        color: #5a9fad;
+    }
+
+    /* Quote decoration for testimonials */
+    .quote-decoration::before {
+        content: '"';
+        font-family: 'Cormorant', serif;
+        font-size: 4rem;
+        line-height: 1;
+        position: absolute;
+        top: -8px;
+        left: 16px;
+        color: rgba(68, 134, 148, 0.2);
+    }
+}
+
+@layer utilities {
+    .text-balance {
+        text-wrap: balance;
+    }
+}
+
+/* ═══════════════════════
+   Keyframe Animations
+   ═══════════════════════ */
+
+@property --gradient-angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+@keyframes rotate-gradient {
+    to {
+        --gradient-angle: 360deg;
+    }
+}
+
+@keyframes pulse-ring {
+    0% {
+        opacity: 0.6;
+        transform: scale(0.8);
+    }
+    80%, 100% {
+        opacity: 0;
+        transform: scale(1.8);
+    }
+}
+
+@keyframes stagger-in {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes cmd-backdrop-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes cmd-panel-in {
+    from {
+        opacity: 0;
+        transform: scale(0.96) translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes counter-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+@keyframes bank-pay-indeterminate {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(350%);
+    }
+}
+
+.bank-pay-progress-bar {
+    animation: bank-pay-indeterminate 1.35s ease-in-out infinite;
+}
+
+/* Accessibility: disable scroll animations for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
