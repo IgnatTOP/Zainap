@@ -63,7 +63,7 @@
         color: white;
     }
 
-    /* Scrollbar styling */
+    
     ::-webkit-scrollbar {
         width: 6px;
     }
@@ -83,7 +83,7 @@
 }
 
 @layer components {
-    /* Section label like [1] ——— интро */
+    
     .section-label {
         @apply flex items-center gap-4 font-mono text-sm uppercase tracking-[0.3em] text-white/60;
     }
@@ -93,7 +93,7 @@
         @apply block h-px flex-1 bg-white/15;
     }
 
-    /* Brand button */
+    
     .btn-brand {
         @apply inline-flex items-center justify-center rounded-full bg-brand px-7 py-3 font-serif text-lg font-medium text-white transition-all duration-300;
     }
@@ -102,7 +102,7 @@
         @apply bg-brand-light shadow-[0_0_24px_rgba(68,134,148,0.35)];
     }
 
-    /* Outline button */
+    
     .btn-outline {
         @apply inline-flex items-center justify-center rounded-full border border-white/15 px-7 py-3 font-serif text-lg text-white/80 transition-all duration-300;
     }
@@ -111,7 +111,7 @@
         @apply border-white/30 text-white;
     }
 
-    /* Dark card */
+    
     .card {
         @apply rounded-2xl border border-white/[0.08] bg-surface-raised p-6 transition-all duration-300;
     }
@@ -120,36 +120,34 @@
         @apply border-white/15;
     }
 
-    /* Glass card */
+    
     .card-glass {
         @apply rounded-2xl border border-white/[0.08] bg-white/[0.03] p-6 backdrop-blur-sm;
     }
 
-    /* Mono label (for small uppercase labels) */
+    
     .mono-label {
         @apply font-mono text-xs uppercase tracking-[0.3em] text-white/50;
     }
 
-    /* Brand mono label */
+    
     .mono-label-brand {
         @apply font-mono text-xs uppercase tracking-[0.3em] text-brand;
     }
 
-    /* Form input styled */
+    
     .input-styled {
         @apply w-full rounded-xl border border-white/10 bg-white/[0.04] px-5 py-4 font-mono text-sm text-white placeholder-white/30 transition-all duration-200 focus:border-brand/50 focus:bg-white/[0.06] focus:outline-none focus:ring-1 focus:ring-brand/30;
     }
 
-    /* Status badge base */
+    
     .badge {
         @apply inline-flex items-center rounded-full px-3 py-1 font-mono text-xs font-medium;
     }
 
-    /* ═══════════════════════════════════════════
-       ADMIN PANEL — Creative Command Center
-       ═══════════════════════════════════════════ */
+    
 
-    /* Admin panel uses Inter for structure and utility UI. */
+    
     .admin-panel {
         font-family: var(--font-ui);
         font-size: 14px;
@@ -188,7 +186,7 @@
         font-family: var(--font-data);
     }
 
-    /* Animated gradient border card */
+    
     .gradient-border {
         position: relative;
         border-radius: 1rem;
@@ -223,7 +221,7 @@
         );
     }
 
-    /* Noise texture overlay */
+    
     .noise-overlay {
         position: relative;
     }
@@ -240,7 +238,7 @@
         background-size: 256px 256px;
     }
 
-    /* Glow hover effect */
+    
     .glow-hover {
         transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
     }
@@ -251,14 +249,14 @@
         border-color: rgba(68, 134, 148, 0.3) !important;
     }
 
-    /* Stagger entrance animation */
+    
     .stagger-item {
         opacity: 0;
         transform: translateY(12px);
         animation: stagger-in 0.5s ease-out forwards;
     }
 
-    /* Admin sidebar nav item */
+    
     .admin-nav-item {
         @apply flex items-center gap-3 rounded-xl px-4 py-3 text-sm transition-all duration-200;
     }
@@ -273,7 +271,7 @@
         box-shadow: 0 0 20px -5px rgba(68, 134, 148, 0.2);
     }
 
-    /* Admin stat card */
+    
     .admin-stat-card {
         @apply relative rounded-2xl bg-surface-raised p-6 transition-all duration-300;
         border: 1px solid rgba(255, 255, 255, 0.06);
@@ -285,7 +283,7 @@
         box-shadow: 0 8px 32px -8px rgba(68, 134, 148, 0.15);
     }
 
-    /* Command palette */
+    
     .command-palette-backdrop {
         position: fixed;
         inset: 0;
@@ -349,7 +347,7 @@
         color: #5a9fad;
     }
 
-    /* Pulsing status dot */
+    
     .status-dot {
         @apply relative inline-block h-2.5 w-2.5 rounded-full;
     }
@@ -384,7 +382,7 @@
         color: #60a5fa;
     }
 
-    /* Collapsible card */
+    
     .collapsible-body {
         display: grid;
         grid-template-rows: 0fr;
@@ -399,7 +397,7 @@
         overflow: hidden;
     }
 
-    /* Timeline */
+    
     .timeline-line {
         position: relative;
     }
@@ -414,7 +412,7 @@
         background: linear-gradient(to bottom, rgba(68, 134, 148, 0.4), rgba(68, 134, 148, 0.05));
     }
 
-    /* Toggle switch */
+    
     .toggle-switch {
         @apply relative inline-flex h-6 w-11 cursor-pointer items-center rounded-full transition-colors duration-300;
         background: rgba(255, 255, 255, 0.1);
@@ -433,7 +431,7 @@
         transform: translateX(20px);
     }
 
-    /* Section with gradient separator */
+    
     .admin-section-header {
         @apply flex items-center gap-3 mb-6;
     }
@@ -444,7 +442,7 @@
         color: #5a9fad;
     }
 
-    /* Quote decoration for testimonials */
+    
     .quote-decoration::before {
         content: '"';
         font-family: 'Cormorant', serif;
@@ -463,9 +461,7 @@
     }
 }
 
-/* ═══════════════════════
-   Keyframe Animations
-   ═══════════════════════ */
+
 
 @property --gradient-angle {
     syntax: '<angle>';
@@ -531,7 +527,7 @@
     animation: bank-pay-indeterminate 1.35s ease-in-out infinite;
 }
 
-/* Accessibility: disable scroll animations for users who prefer reduced motion */
+
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         animation-duration: 0.01ms !important;

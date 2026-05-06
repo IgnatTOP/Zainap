@@ -12,29 +12,15 @@ class HandleInertiaRequests extends Middleware
 {
     public function __construct(
         protected CartResolver $cartResolver,
-    ) {
-    }
+    ) {}
 
-    /**
-     * The root template that is loaded on the first page visit.
-     *
-     * @var string
-     */
     protected $rootView = 'app';
 
-    /**
-     * Determine the current asset version.
-     */
     public function version(Request $request): ?string
     {
         return parent::version($request);
     }
 
-    /**
-     * Define the props that are shared by default.
-     *
-     * @return array<string, mixed>
-     */
     public function share(Request $request): array
     {
         $site = Setting::query()->where('key', 'site')->value('value') ?? [];
@@ -62,10 +48,6 @@ class HandleInertiaRequests extends Middleware
         ];
     }
 
-    /**
-     * @param  array<string, mixed>  $site
-     * @return array<string, mixed>
-     */
     private function normalizeBrandSiteTitle(array $site): array
     {
         if (! isset($site['title']) || ! is_string($site['title'])) {

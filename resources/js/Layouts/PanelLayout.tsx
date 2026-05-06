@@ -24,7 +24,7 @@ export default function PanelLayout({ title, links, children }: Props) {
         <div className="admin-panel noise-overlay min-h-screen bg-black text-white">
             <Head title={title} />
 
-            {/* ── Mobile top bar ───────────────────────────── */}
+            
             <div className="flex items-center justify-between border-b border-white/[0.06] px-5 py-3 lg:hidden">
                 <Link
                     href={route('home')}
@@ -45,14 +45,14 @@ export default function PanelLayout({ title, links, children }: Props) {
             </div>
 
             <div className="relative z-10 mx-auto grid max-w-[1480px] lg:grid-cols-[280px_1fr]">
-                {/* ── Sidebar ──────────────────────────────── */}
+                
                 <aside
                     className={`${
                         sidebarOpen ? 'block' : 'hidden'
                     } border-r border-white/[0.04] lg:block`}
                 >
                     <div className="sticky top-0 flex h-screen flex-col overflow-y-auto px-5 py-6">
-                        {/* Brand / back link */}
+                        
                         <Link
                             href={route('home')}
                             className="group mb-2 hidden items-center gap-3 rounded-xl px-3 py-2.5 transition hover:bg-white/[0.03] lg:flex"
@@ -70,7 +70,7 @@ export default function PanelLayout({ title, links, children }: Props) {
                             </div>
                         </Link>
 
-                        {/* User card */}
+                        
                         <div className="mt-4 rounded-xl border border-white/[0.06] bg-white/[0.02] p-4">
                             <div className="flex items-center gap-3">
                                 <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-brand/25 to-brand-light/10 text-brand-light">
@@ -83,7 +83,7 @@ export default function PanelLayout({ title, links, children }: Props) {
                             </div>
                         </div>
 
-                        {/* Navigation */}
+                        
                         <nav className="mt-6 flex-1 space-y-1">
                             <p className="mb-2 px-3 text-[10px] font-semibold uppercase tracking-[0.15em] text-white/20">
                                 Навигация
@@ -106,7 +106,7 @@ export default function PanelLayout({ title, links, children }: Props) {
                             ))}
                         </nav>
 
-                        {/* Quick site links */}
+                        
                         <div className="mt-auto space-y-1 border-t border-white/[0.04] pt-4">
                             <p className="mb-2 px-3 text-[10px] font-semibold uppercase tracking-[0.15em] text-white/20">
                                 Быстрый доступ
@@ -142,9 +142,9 @@ export default function PanelLayout({ title, links, children }: Props) {
                     </div>
                 </aside>
 
-                {/* ── Main content area ────────────────────── */}
+                
                 <main className="min-w-0">
-                    {/* Toolbar */}
+                    
                     <div className="sticky top-0 z-40 flex items-center justify-between border-b border-white/[0.04] bg-black/80 px-8 py-4 backdrop-blur-xl">
                         <div className="flex items-center gap-3">
                             <div className="hidden h-2 w-2 rounded-full bg-brand shadow-[0_0_8px_rgba(68,134,148,0.6)] lg:block" />
@@ -155,7 +155,7 @@ export default function PanelLayout({ title, links, children }: Props) {
                         </div>
                     </div>
 
-                    {/* Content */}
+                    
                     <div className="p-6 lg:p-8">
                         <div className="mx-auto max-w-[1100px] space-y-6">
                             <CheckoutCredentialsBanner />

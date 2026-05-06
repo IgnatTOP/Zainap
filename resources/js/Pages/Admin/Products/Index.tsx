@@ -83,7 +83,7 @@ function ProductGridCard({ product, index, onEdit }: { product: Product; index: 
                         <Package size={32} className="text-white/10" />
                     </div>
                 )}
-                {/* Status overlays */}
+                
                 <div className={`absolute right-3 top-3 rounded-full px-2.5 py-1 text-[10px] font-medium backdrop-blur-md ${stockColor}`}>
                     {product.stock > 0 ? `${product.stock} в наличии` : 'Нет в наличии'}
                 </div>

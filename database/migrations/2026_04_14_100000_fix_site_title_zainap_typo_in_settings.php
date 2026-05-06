@@ -5,9 +5,6 @@ use Illuminate\Database\Migrations\Migration;
 
 return new class extends Migration
 {
-    /**
-     * Correct common misspellings of the brand name in persisted site settings (ZAINAP → ZAYNAP).
-     */
     public function up(): void
     {
         $row = Setting::query()->where('key', 'site')->first();
@@ -41,8 +38,5 @@ return new class extends Migration
         $row->update(['value' => $value]);
     }
 
-    public function down(): void
-    {
-        // intentional typo correction — not reversed
-    }
+    public function down(): void {}
 };

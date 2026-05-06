@@ -44,7 +44,7 @@ export function Lightbox({ images, initialIndex = 0, open, onClose }: LightboxPr
             className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 backdrop-blur-sm"
             onClick={onClose}
         >
-            {/* Close */}
+            
             <button
                 onClick={onClose}
                 className="absolute right-6 top-6 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white/70 transition hover:bg-white/20 hover:text-white"
@@ -52,12 +52,12 @@ export function Lightbox({ images, initialIndex = 0, open, onClose }: LightboxPr
                 <X size={20} />
             </button>
 
-            {/* Counter */}
+            
             <div className="absolute left-6 top-6 z-10 font-mono text-sm text-white/40">
                 {current + 1} / {images.length}
             </div>
 
-            {/* Prev */}
+            
             {images.length > 1 && (
                 <button
                     onClick={(e) => { e.stopPropagation(); prev(); }}
@@ -67,7 +67,7 @@ export function Lightbox({ images, initialIndex = 0, open, onClose }: LightboxPr
                 </button>
             )}
 
-            {/* Next */}
+            
             {images.length > 1 && (
                 <button
                     onClick={(e) => { e.stopPropagation(); next(); }}
@@ -77,7 +77,7 @@ export function Lightbox({ images, initialIndex = 0, open, onClose }: LightboxPr
                 </button>
             )}
 
-            {/* Image */}
+            
             <img
                 src={image.src}
                 alt={image.alt ?? ''}
@@ -85,7 +85,7 @@ export function Lightbox({ images, initialIndex = 0, open, onClose }: LightboxPr
                 onClick={(e) => e.stopPropagation()}
             />
 
-            {/* Thumbnails */}
+            
             {images.length > 1 && (
                 <div
                     className="absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 gap-2 overflow-x-auto rounded-2xl bg-black/60 p-2 backdrop-blur-sm"

@@ -25,8 +25,7 @@ class BookingController extends Controller
 {
     public function __construct(
         private readonly CheckoutAccountService $checkoutAccountService,
-    ) {
-    }
+    ) {}
 
     public function create(): Response
     {
@@ -39,9 +38,6 @@ class BookingController extends Controller
         ]);
     }
 
-    /**
-     * Занятые интервалы съёмок на дату (для выбора времени в форме брони).
-     */
     public function availability(Request $request): JsonResponse
     {
         $validated = $request->validate([

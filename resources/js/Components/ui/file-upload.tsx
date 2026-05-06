@@ -142,7 +142,7 @@ export function FileUpload({
 
     return (
         <div className={cn('space-y-3', className)}>
-            {/* Drop zone */}
+            
             <div
                 onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
                 onDragLeave={() => setDragOver(false)}
@@ -191,7 +191,7 @@ export function FileUpload({
                 />
             </div>
 
-            {/* Upload progress */}
+            
             {uploads.filter((u) => u.status !== 'done' || !paths.includes(u.result?.path ?? '')).length > 0 && (
                 <div className="space-y-2">
                     {uploads.map((upload, i) => {
@@ -254,7 +254,7 @@ export function FileUpload({
                 </div>
             )}
 
-            {/* Uploaded previews */}
+            
             {paths.length > 0 && (
                 <div className={cn(
                     'grid gap-3',
@@ -278,7 +278,7 @@ export function FileUpload({
                                 </div>
                             )}
 
-                            {/* Overlay with status */}
+                            
                             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-3 pb-2 pt-6">
                                 <div className="flex items-center gap-1.5">
                                     <CheckCircle size={12} className="text-emerald-400" />
@@ -286,7 +286,7 @@ export function FileUpload({
                                 </div>
                             </div>
 
-                            {/* Remove button */}
+                            
                             <button
                                 type="button"
                                 onClick={() => removeFile(i)}
@@ -302,7 +302,7 @@ export function FileUpload({
     );
 }
 
-/* Single file variant — for cover images, avatars */
+
 interface SingleFileUploadProps {
     folder: string;
     value: string;

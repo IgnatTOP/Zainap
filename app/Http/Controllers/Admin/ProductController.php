@@ -54,7 +54,7 @@ class ProductController extends Controller
             'is_active' => ['nullable', 'boolean'],
         ]);
 
-        $record = $product ?? new Product();
+        $record = $product ?? new Product;
         $record->fill([
             'title' => $validated['title'],
             'slug' => Str::slug($validated['title']),

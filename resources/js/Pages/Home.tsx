@@ -30,7 +30,7 @@ const referenceAssets = {
     backstageLight: { src: '/reference/5.png', alt: 'Backstage свет' },
 } as const;
 
-/* ---------- Hero Slider ---------- */
+
 function HeroSlider() {
     const [current, setCurrent] = useState(0);
     const images = referenceAssets.hero;
@@ -72,7 +72,7 @@ function HeroSlider() {
             >
                 <ChevronRight size={20} />
             </button>
-            {/* Dots */}
+            
             <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-2">
                 {images.map((_, i) => (
                     <button
@@ -94,13 +94,13 @@ export default function Home({ services, projects, testimonials, products }: Pro
         <SiteLayout>
             <Head title="Авторский сайт фотографа" />
 
-            {/* ============ HERO ============ */}
+            
             <section className="mx-auto max-w-[1400px] px-8 md:px-16">
                 <div className="grid gap-12 pt-4 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
-                    {/* Slider */}
+                    
                     <HeroSlider />
 
-                    {/* Navigation menu */}
+                    
                     <div className="flex flex-col items-center justify-center gap-10">
                         <nav className="grid grid-cols-3 gap-x-16 gap-y-6 text-center">
                             <Link href="#obomne" className="text-xl text-white/70 transition hover:text-white">Обо мне</Link>
@@ -121,21 +121,21 @@ export default function Home({ services, projects, testimonials, products }: Pro
                 </div>
             </section>
 
-            {/* ============ [1] INTRO / ОБО МНЕ ============ */}
+            
             <ScrollReveal animation="fade-up">
             <section id="obomne" className="mx-auto mt-24 max-w-[1400px] px-8 md:px-16">
                 <div className="rounded-2xl bg-surface-raised p-8 md:p-12">
                     <SectionLabel number={1} label="интро" />
 
                     <div className="mt-10 grid items-center gap-12 lg:grid-cols-[auto_1fr]">
-                        {/* Photo */}
+                        
                         <img
                             src={referenceAssets.intro.src}
                             alt={referenceAssets.intro.alt}
                             className="w-full max-w-sm rounded-xl object-cover object-top lg:h-[460px] lg:w-[360px]"
                         />
 
-                        {/* Text */}
+                        
                         <div className="space-y-8">
                             <p className="max-w-xl text-2xl leading-relaxed text-white/85 md:text-3xl">
                                 Здравствуй! Меня зовут ZAYNAP YAMAN — я коммерческий фэшн-фотограф в России.
@@ -158,7 +158,7 @@ export default function Home({ services, projects, testimonials, products }: Pro
             </section>
             </ScrollReveal>
 
-            {/* ============ [2] ADVANTAGES / ПРЕИМУЩЕСТВА ============ */}
+            
             <section className="mx-auto mt-24 max-w-[1400px] px-8 md:px-16">
                 <ScrollReveal animation="fade-up">
                 <SectionLabel number={2} label="преимущества" />
@@ -168,7 +168,7 @@ export default function Home({ services, projects, testimonials, products }: Pro
                 </h2>
                 </ScrollReveal>
 
-                {/* Advantage 1 */}
+                
                 <div className="mt-16 space-y-20">
                     <ScrollReveal animation="fade-up">
                     <div className="space-y-10">
@@ -213,7 +213,7 @@ export default function Home({ services, projects, testimonials, products }: Pro
 
                     </ScrollReveal>
 
-                    {/* Advantage 2 */}
+                    
                     <ScrollReveal animation="fade-up">
                     <div className="relative grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
                         <div className="relative">
@@ -232,7 +232,7 @@ export default function Home({ services, projects, testimonials, products }: Pro
 
                     </ScrollReveal>
 
-                    {/* Advantage 3 */}
+                    
                     <ScrollReveal animation="fade-up">
                     <div className="space-y-8">
                         <h3 className="text-subheading">3. Съёмка под ключ</h3>
@@ -259,7 +259,7 @@ export default function Home({ services, projects, testimonials, products }: Pro
                 </ScrollReveal>
             </section>
 
-            {/* ============ SERVICES / ТАРИФЫ ============ */}
+            
             <section className="mx-auto mt-24 max-w-[1400px] px-8 md:px-16">
                 <ScrollReveal animation="fade-up">
                 <SectionLabel number={3} label="услуги" />
@@ -291,7 +291,7 @@ export default function Home({ services, projects, testimonials, products }: Pro
                 </StaggerGroup>
             </section>
 
-            {/* ============ PORTFOLIO PREVIEW ============ */}
+            
             <section className="mx-auto mt-24 max-w-[1400px] px-8 md:px-16">
                 <ScrollReveal animation="fade-up">
                 <SectionLabel number={4} label="портфолио" />
@@ -331,7 +331,7 @@ export default function Home({ services, projects, testimonials, products }: Pro
                 </ScrollReveal>
             </section>
 
-            {/* ============ [5] BONUS PROGRAM ============ */}
+            
             {modules?.bonus !== false && (
                 <ScrollReveal animation="fade-up">
                 <section className="mx-auto mt-24 max-w-[1400px] px-8 md:px-16">
@@ -346,7 +346,7 @@ export default function Home({ services, projects, testimonials, products }: Pro
                                 Программа лояльности создана для тех, кто регулярно инвестирует в свой имидж.
                             </p>
 
-                            {/* Steps */}
+                            
                             <div className="mt-12 flex w-full max-w-5xl flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6">
                                 <div className="flex w-full flex-col items-center gap-4 rounded-2xl border border-white/[0.08] bg-white/[0.03] p-8 sm:max-w-[240px]">
                                     <div className="flex h-12 w-12 items-center justify-center rounded-full border border-brand/30 font-mono text-sm text-brand">1</div>
@@ -375,7 +375,7 @@ export default function Home({ services, projects, testimonials, products }: Pro
                 </ScrollReveal>
             )}
 
-            {/* ============ TESTIMONIALS ============ */}
+            
             <section id="testimonials" className="mx-auto mt-24 max-w-[1400px] px-8 md:px-16">
                 <ScrollReveal animation="fade-up">
                 <SectionLabel number={6} label="отзывы" />
@@ -402,7 +402,7 @@ export default function Home({ services, projects, testimonials, products }: Pro
                 </StaggerGroup>
             </section>
 
-            {/* ============ SHOP PREVIEW ============ */}
+            
             {products.length > 0 && (
                 <section className="mx-auto mt-24 max-w-[1400px] px-8 md:px-16">
                     <ScrollReveal animation="fade-up">
@@ -450,7 +450,7 @@ export default function Home({ services, projects, testimonials, products }: Pro
                 </section>
             )}
 
-            {/* ============ [8] COOPERATION / СОТРУДНИЧЕСТВО ============ */}
+            
             <ScrollReveal animation="fade-up">
             <section className="mx-auto mt-24 max-w-[1400px] px-8 pb-16 md:px-16">
                 <SectionLabel number={8} label="сотрудничество" />

@@ -43,7 +43,7 @@ function BookingRow({ booking, index }: { booking: Booking; index: number }) {
             className="stagger-item glow-hover rounded-2xl border border-white/[0.06] bg-surface-raised transition-all scroll-mt-24 target:border-brand/40 target:shadow-[0_0_20px_rgba(68,134,148,0.2)]"
             style={{ animationDelay: `${index * 60}ms` }}
         >
-            {/* Colored top accent strip */}
+            
             <div className={`h-0.5 rounded-t-2xl ${
                 booking.status === 'completed' ? 'bg-emerald-500/40' :
                 booking.status === 'cancelled' ? 'bg-red-500/40' :
@@ -58,7 +58,7 @@ function BookingRow({ booking, index }: { booking: Booking; index: number }) {
                 }}
                 className="p-5"
             >
-                {/* Header row */}
+                
                 <div className="mb-4 flex items-start justify-between gap-4">
                     <div className="flex items-center gap-3">
                         <StatusDot variant={getStatusVariant(booking.status)} />
@@ -101,7 +101,7 @@ function BookingRow({ booking, index }: { booking: Booking; index: number }) {
                     </Link>
                 </div>
 
-                {/* Controls */}
+                
                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto]">
                     <Select value={form.data.status} onChange={(e) => form.setData('status', e.target.value)}>
                         {bookingStatuses.map((status) => <option key={status} value={status}>{statusLabel(status)}</option>)}

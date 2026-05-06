@@ -9,7 +9,6 @@ interface StatusDotProps {
 }
 
 const statusMap: Record<string, StatusDotVariant> = {
-    // Booking statuses
     new: 'info',
     awaiting_payment: 'pending',
     confirmed: 'active',
@@ -18,14 +17,12 @@ const statusMap: Record<string, StatusDotVariant> = {
     materials_ready: 'info',
     completed: 'active',
     cancelled: 'danger',
-    // Payment statuses
     unpaid: 'danger',
     pending: 'pending',
     partially_paid: 'pending',
     paid: 'active',
     failed: 'danger',
     refunded: 'info',
-    // Order statuses
     processing: 'pending',
     ready_or_shipped: 'info',
 };

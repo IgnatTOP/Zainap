@@ -1,4 +1,7 @@
 *.log
+*.zip
+*.tar
+*.tar.gz
 .DS_Store
 .env
 .env.backup
@@ -11,6 +14,8 @@
 /.phpunit.cache
 /.vscode
 /.zed
+/.qwen
+/.claude
 /auth.json
 /bootstrap/ssr
 /node_modules

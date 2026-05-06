@@ -15,13 +15,13 @@ export default function MosaicGridTemplate({ project, onImageClick }: Props) {
 
     return (
         <div>
-            {/* Split hero: text left, cover right */}
+            
             <section className="relative overflow-hidden">
                 <div className="mx-auto grid min-h-[80vh] max-w-[1400px] lg:grid-cols-2">
-                    {/* Left: text panel */}
+                    
                     <div className="flex flex-col justify-center px-8 py-20 md:px-16 lg:pr-12">
                         <div className="relative">
-                            {/* Large decorative number */}
+                            
                             <span
                                 className="absolute -left-4 -top-16 select-none font-mono text-[180px] font-black leading-none opacity-[0.04]"
                                 style={{ color: accent }}
@@ -55,7 +55,7 @@ export default function MosaicGridTemplate({ project, onImageClick }: Props) {
                                     {project.description}
                                 </p>
 
-                                {/* Stats bar */}
+                                
                                 <div className="mt-12 flex gap-10">
                                     <div>
                                         <div
@@ -85,7 +85,7 @@ export default function MosaicGridTemplate({ project, onImageClick }: Props) {
                         </div>
                     </div>
 
-                    {/* Right: cover image with overlay mosaic preview */}
+                    
                     <div className="relative overflow-hidden lg:min-h-[80vh]">
                         <img
                             src={project.cover_image}
@@ -95,7 +95,7 @@ export default function MosaicGridTemplate({ project, onImageClick }: Props) {
                         />
                         <div className="absolute inset-0 bg-gradient-to-l from-transparent to-black/80 lg:to-black" />
 
-                        {/* Floating mini-previews on top of cover */}
+                        
                         <div className="absolute bottom-8 right-8 hidden gap-2 lg:flex">
                             {images.slice(0, 4).map((img, i) => (
                                 <button
@@ -123,7 +123,7 @@ export default function MosaicGridTemplate({ project, onImageClick }: Props) {
                 </div>
             </section>
 
-            {/* Masonry mosaic gallery */}
+            
             <section className="mx-auto max-w-[1400px] px-8 py-20 md:px-16">
                 <ScrollReveal animation="fade-up">
                 <div className="mb-12 flex items-center gap-4">
@@ -133,11 +133,10 @@ export default function MosaicGridTemplate({ project, onImageClick }: Props) {
                 </div>
                 </ScrollReveal>
 
-                {/* Mosaic: varying heights using pattern */}
+                
                 <ScrollReveal animation="fade-up">
                 <div className="columns-1 gap-4 sm:columns-2 lg:columns-3">
                     {images.map((image, index) => {
-                        // Alternate between different aspect ratios for visual variety
                         const heights = ['aspect-[3/4]', 'aspect-square', 'aspect-[4/5]', 'aspect-[3/4]', 'aspect-[2/3]', 'aspect-square'];
                         const aspectClass = heights[index % heights.length];
 
@@ -155,10 +154,10 @@ export default function MosaicGridTemplate({ project, onImageClick }: Props) {
                                         style={{ objectPosition: `${image.focal_x ?? 50}% ${image.focal_y ?? 50}%` }}
                                     />
 
-                                    {/* Hover overlay */}
+                                    
                                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 transition duration-500 group-hover:opacity-100" />
 
-                                    {/* Hover content at bottom */}
+                                    
                                     <div className="absolute bottom-0 left-0 right-0 flex items-end justify-between p-5 opacity-0 transition duration-500 group-hover:opacity-100">
                                         <span className="font-mono text-xs text-white/70">
                                             {String(index + 1).padStart(2, '0')}
@@ -168,7 +167,7 @@ export default function MosaicGridTemplate({ project, onImageClick }: Props) {
                                         </div>
                                     </div>
 
-                                    {/* Top accent line on hover */}
+                                    
                                     <div
                                         className="absolute left-0 top-0 h-[3px] w-0 transition-all duration-700 group-hover:w-full"
                                         style={{ background: accent }}

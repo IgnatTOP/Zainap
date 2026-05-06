@@ -10,6 +10,5 @@ class CheckoutAccountResult
         public readonly User $user,
         public readonly bool $accountCreated,
         public readonly ?string $generatedPassword = null,
-    ) {
-    }
+    ) {}
 }

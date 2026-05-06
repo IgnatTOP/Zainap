@@ -15,7 +15,7 @@ export default function VerticalStoryTemplate({ project, onImageClick }: Props) 
 
     return (
         <div>
-            {/* Immersive full-screen hero */}
+            
             <section className="relative flex min-h-screen items-center justify-center overflow-hidden">
                 <img
                     src={project.cover_image}
@@ -25,7 +25,7 @@ export default function VerticalStoryTemplate({ project, onImageClick }: Props) 
                 />
                 <div className="absolute inset-0 bg-black/60" />
 
-                {/* Decorative frame */}
+                
                 <div className="absolute inset-8 border border-white/[0.08] rounded-3xl pointer-events-none" />
 
                 <div className="relative z-10 text-center px-8">
@@ -55,14 +55,14 @@ export default function VerticalStoryTemplate({ project, onImageClick }: Props) 
                         </p>
                     )}
 
-                    {/* Scroll indicator */}
+                    
                     <div className="mt-16 animate-bounce">
                         <ChevronDown size={28} className="mx-auto text-white/30" />
                     </div>
                 </div>
             </section>
 
-            {/* Story description - centered cinematic */}
+            
             <ScrollReveal animation="fade-up">
             <section
                 className="relative overflow-hidden py-32"
@@ -74,7 +74,7 @@ export default function VerticalStoryTemplate({ project, onImageClick }: Props) 
                     </p>
                 </div>
 
-                {/* Decorative accent dots */}
+                
                 <div className="mt-16 flex items-center justify-center gap-2">
                     {[0, 1, 2].map((i) => (
                         <div
@@ -87,12 +87,11 @@ export default function VerticalStoryTemplate({ project, onImageClick }: Props) 
             </section>
             </ScrollReveal>
 
-            {/* Vertical story — alternating full-width images */}
+            
             <section className="space-y-0">
                 {images.map((image, index) => {
                     const isEven = index % 2 === 0;
 
-                    // Every 3rd image is full-width cinematic
                     if (index % 3 === 0) {
                         return (
                             <ScrollReveal key={image.id} animation="fade-up">
@@ -109,7 +108,7 @@ export default function VerticalStoryTemplate({ project, onImageClick }: Props) 
                                     />
                                     <div className="absolute inset-0 bg-black/0 transition duration-500 group-hover:bg-black/20" />
 
-                                    {/* Side number strip */}
+                                    
                                     <div className="absolute bottom-0 left-0 top-0 flex w-16 flex-col items-center justify-end pb-8">
                                         <div
                                             className="h-24 w-px opacity-30"
@@ -123,7 +122,7 @@ export default function VerticalStoryTemplate({ project, onImageClick }: Props) 
                                         </span>
                                     </div>
 
-                                    {/* Expand on hover */}
+                                    
                                     <div className="absolute inset-0 flex items-center justify-center opacity-0 transition duration-300 group-hover:opacity-100">
                                         <div
                                             className="flex h-16 w-16 items-center justify-center rounded-full backdrop-blur-md"
@@ -138,7 +137,6 @@ export default function VerticalStoryTemplate({ project, onImageClick }: Props) 
                         );
                     }
 
-                    // Other images: side-by-side pair with offset
                     const next = images[index + 1];
                     if (index % 3 === 1) {
                         return (
@@ -202,12 +200,11 @@ export default function VerticalStoryTemplate({ project, onImageClick }: Props) 
                         );
                     }
 
-                    // index % 3 === 2 — already rendered as part of pair above
                     return null;
                 })}
             </section>
 
-            {/* Cinematic ending */}
+            
             <ScrollReveal animation="fade-in">
             <section className="relative flex h-[50vh] items-center justify-center overflow-hidden">
                 <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/50 to-black" />

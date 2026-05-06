@@ -84,6 +84,7 @@ class CartResolver
                 ]);
 
                 $guestItem->delete();
+
                 continue;
             }
 

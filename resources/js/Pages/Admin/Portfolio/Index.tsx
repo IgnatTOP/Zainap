@@ -83,7 +83,7 @@ function ProjectGridCard({ project, index, onEdit }: { project: PortfolioProject
                         <Image size={32} className="text-white/10" />
                     </div>
                 )}
-                {/* Status badges */}
+                
                 <div className="absolute left-3 top-3 flex gap-2">
                     {!project.is_published && (
                         <span className="flex items-center gap-1.5 rounded-full bg-black/60 px-2.5 py-1 text-[10px] font-medium text-white/70 backdrop-blur-md">
@@ -91,7 +91,7 @@ function ProjectGridCard({ project, index, onEdit }: { project: PortfolioProject
                         </span>
                     )}
                 </div>
-                {/* Color preview row overlay */}
+                
                 <div className="absolute right-3 bottom-3 flex gap-1 rounded-full bg-black/40 p-1 backdrop-blur-md">
                     <div className="h-2 w-2 rounded-full" style={{ background: project.theme_background }} />
                     <div className="h-2 w-2 rounded-full" style={{ background: project.theme_accent }} />
@@ -231,7 +231,7 @@ function ProjectFormModal({ project, onClose }: { project?: PortfolioProject; on
                     </Tabs.Trigger>
                 </Tabs.List>
 
-                {/* ===== TAB: DETAILS ===== */}
+                
                 <Tabs.Content value="details" className="flex-1 overflow-y-auto p-6 space-y-6">
                     <div className="grid gap-5 md:grid-cols-2">
                         <div className="space-y-2">
@@ -298,7 +298,7 @@ function ProjectFormModal({ project, onClose }: { project?: PortfolioProject; on
                         </div>
                     </div>
 
-                    {/* Theme setup */}
+                    
                     <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-5">
                         <Label className="mb-4 block">Цветовая тема проекта</Label>
                         <div
@@ -357,7 +357,7 @@ function ProjectFormModal({ project, onClose }: { project?: PortfolioProject; on
                     </label>
                 </Tabs.Content>
 
-                {/* ===== TAB: GALLERY ===== */}
+                
                 <Tabs.Content value="gallery" className="flex-1 overflow-y-auto p-6 space-y-6">
                     <div className="space-y-3">
                         <Label>Загрузить фотографии</Label>
@@ -390,7 +390,7 @@ function ProjectFormModal({ project, onClose }: { project?: PortfolioProject; on
                     )}
                 </Tabs.Content>
 
-                {/* ===== TAB: PREVIEW ===== */}
+                
                 <Tabs.Content value="preview" className="flex-1 overflow-y-auto p-6">
                     <PortfolioPreview
                         title={form.data.title}

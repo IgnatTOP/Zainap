@@ -5,6 +5,7 @@ use App\Enums\PaymentStatus;
 use App\Models\Booking;
 use App\Models\Service;
 use App\Models\User;
+use Carbon\Carbon;
 
 function makeBookableService(int $durationMinutes = 180): Service
 {
@@ -97,7 +98,7 @@ it('does not treat cancelled bookings as blocking the slot', function () {
     $date = now()->addWeek()->toDateString();
     $holder = User::factory()->create();
 
-    $start = \Carbon\Carbon::parse($date.' 14:00', config('app.timezone'));
+    $start = Carbon::parse($date.' 14:00', config('app.timezone'));
     $end = $start->copy()->addMinutes($service->duration_minutes);
 
     Booking::create([

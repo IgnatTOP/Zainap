@@ -1,6 +1,4 @@
-/**
- * Formats a phone field as +7 (999) 111-22-33 while typing (Russian mobile).
- */
+
 export function formatRuPhoneInput(raw: string): string {
     const stripped = raw.replace(/\D/g, '');
     if (stripped.length === 0) {
@@ -36,7 +34,7 @@ export function formatRuPhoneInput(raw: string): string {
     return out;
 }
 
-/** +7 and 10 digits after country code. */
+
 export function isCompleteRuMobilePhone(formatted: string): boolean {
     let d = formatted.replace(/\D/g, '');
     if (d.startsWith('8')) {

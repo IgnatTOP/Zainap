@@ -31,7 +31,7 @@ export default function AdminDashboard({
 
     return (
         <PanelLayout title="Обзор" links={getAdminLinks('dashboard')}>
-            {/* ── Bento stat grid ─────────────────────────── */}
+            
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {entries.map(([key, value], i) => {
                     const meta = statMeta[key];
@@ -60,14 +60,14 @@ export default function AdminDashboard({
                                     <Icon size={20} className="text-white/60" />
                                 </div>
                             </div>
-                            {/* subtle gradient strip at bottom */}
+                            
                             <div className={`mt-4 h-0.5 rounded-full bg-gradient-to-r ${gradient} opacity-60`} />
                         </div>
                     );
                 })}
             </div>
 
-            {/* ── Recent bookings timeline ─────────────────── */}
+            
             <div className="rounded-2xl border border-white/[0.06] bg-surface-raised p-6">
                 <div className="mb-6 flex items-center gap-3">
                     <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-brand/20 to-brand/5">
@@ -90,23 +90,23 @@ export default function AdminDashboard({
                                 className="stagger-item glow-hover relative flex items-center gap-5 py-4 transition-all hover:bg-white/[0.02] rounded-xl px-3 -mx-3"
                                 style={{ animationDelay: `${(entries.length + i) * 80 + 200}ms` }}
                             >
-                                {/* Timeline line */}
+                                
                                 {i !== recentBookings.length - 1 && (
                                     <div className="absolute left-[29px] top-12 bottom-0 w-[1px] bg-white/[0.06] -mb-4" />
                                 )}
 
-                                {/* Timeline dot */}
+                                
                                 <div className="relative z-10 flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full border border-white/[0.08] bg-surface-raised">
                                     <StatusDot variant={getStatusVariant(booking.status)} />
                                 </div>
 
-                                {/* Content */}
+                                
                                 <div className="flex-1 min-w-0">
                                     <p className="text-sm font-medium text-white/90">{booking.customer_name}</p>
                                     <p className="mt-0.5 text-[12px] text-white/35">{booking.service.title}</p>
                                 </div>
 
-                                {/* Date */}
+                                
                                 <span className="flex-shrink-0 text-[11px] text-white/25">
                                     {date(booking.shoot_date)}
                                 </span>

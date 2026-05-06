@@ -38,7 +38,6 @@ class PaymentController extends Controller
             ]);
         }
 
-        /** @var ShopOrder $payable */
         return Inertia::render('Payments/Show', [
             'payment' => $payment,
             'context' => [
@@ -74,6 +73,7 @@ class PaymentController extends Controller
         DB::transaction(function () use ($validated, $payment, $request, $payable) {
             if ($validated['result'] === 'success') {
                 $this->handlePaymentSuccess($payment, $payable, $validated, $request);
+
                 return;
             }
 
@@ -103,6 +103,7 @@ class PaymentController extends Controller
                 'payload' => array_merge($payment->payload ?? [], $cardPayload),
             ]);
             $payable->update(['status' => ShopOrderStatus::Confirmed]);
+
             return;
         }
 

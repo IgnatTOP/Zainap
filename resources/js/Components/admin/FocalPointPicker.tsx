@@ -42,7 +42,7 @@ export default function FocalPointPicker({ imagePath, focalX, focalY, onChange }
     return (
         <div className="space-y-4">
             <div className="grid gap-4 md:grid-cols-[1fr_200px]">
-                {/* Main picker area */}
+                
                 <div>
                     <p className="mb-2 text-xs text-white/40">Кликните или перетащите точку фокуса</p>
                     <div
@@ -60,7 +60,7 @@ export default function FocalPointPicker({ imagePath, focalX, focalY, onChange }
                             draggable={false}
                             style={{ maxHeight: 400 }}
                         />
-                        {/* Crosshair marker */}
+                        
                         <div
                             className="pointer-events-none absolute h-8 w-8 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow-[0_0_0_1px_rgba(0,0,0,0.5),0_2px_8px_rgba(0,0,0,0.4)]"
                             style={{
@@ -74,7 +74,7 @@ export default function FocalPointPicker({ imagePath, focalX, focalY, onChange }
                                 className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-white drop-shadow-md"
                             />
                         </div>
-                        {/* Guide lines */}
+                        
                         <div
                             className="pointer-events-none absolute left-0 right-0 h-px bg-white/20"
                             style={{ top: `${focalY}%` }}
@@ -86,11 +86,11 @@ export default function FocalPointPicker({ imagePath, focalX, focalY, onChange }
                     </div>
                 </div>
 
-                {/* Preview of how it looks cropped */}
+                
                 <div>
                     <p className="mb-2 text-xs text-white/40">Превью кропа</p>
                     <div className="space-y-2">
-                        {/* Landscape crop preview */}
+                        
                         <div className="overflow-hidden rounded-lg border border-white/10" style={{ height: 120 }}>
                             <img
                                 src={storageUrl(imagePath)}
@@ -99,7 +99,7 @@ export default function FocalPointPicker({ imagePath, focalX, focalY, onChange }
                                 style={{ objectPosition: `${focalX}% ${focalY}%` }}
                             />
                         </div>
-                        {/* Square crop preview */}
+                        
                         <div className="overflow-hidden rounded-lg border border-white/10" style={{ height: 120, width: 120 }}>
                             <img
                                 src={storageUrl(imagePath)}
@@ -112,7 +112,7 @@ export default function FocalPointPicker({ imagePath, focalX, focalY, onChange }
                 </div>
             </div>
 
-            {/* Controls */}
+            
             <div className="flex items-center gap-4">
                 <div className="flex items-center gap-2">
                     <label className="text-xs text-white/40">X:</label>

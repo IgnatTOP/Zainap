@@ -17,14 +17,14 @@ export default function SiteLayout({ children }: PropsWithChildren) {
 
     return (
         <div className="min-h-screen bg-black font-serif text-white">
-            {/* Header */}
+            
             <header className="relative z-50">
                 <div className="mx-auto flex max-w-[1400px] items-center justify-between px-8 py-8 md:px-16 lg:py-10">
                     <Link href={route('home')} className="font-mono text-sm uppercase tracking-[0.35em] text-white/90 transition hover:text-white">
                         {site.title ?? 'ZAYNAP YAMAN'}
                     </Link>
 
-                    {/* Desktop nav */}
+                    
                     <nav className="hidden items-center gap-2 md:flex">
                         {navLinks.map((link) => (
                             <Link
@@ -61,7 +61,7 @@ export default function SiteLayout({ children }: PropsWithChildren) {
                         </Link>
                     </nav>
 
-                    {/* Mobile menu button */}
+                    
                     <button
                         className="text-white md:hidden"
                         onClick={() => setMobileOpen(!mobileOpen)}
@@ -70,7 +70,7 @@ export default function SiteLayout({ children }: PropsWithChildren) {
                     </button>
                 </div>
 
-                {/* Mobile nav */}
+                
                 {mobileOpen && (
                     <div className="absolute inset-x-0 top-full z-50 border-b border-white/[0.08] bg-black/95 px-8 py-6 backdrop-blur-xl md:hidden">
                         <nav className="flex flex-col gap-4">
@@ -101,7 +101,7 @@ export default function SiteLayout({ children }: PropsWithChildren) {
                 )}
             </header>
 
-            {/* Main content */}
+            
             <main>
                 <div className="mx-auto max-w-[1400px] px-8 pt-2 md:px-16">
                     <CheckoutCredentialsBanner />
@@ -124,10 +124,10 @@ export default function SiteLayout({ children }: PropsWithChildren) {
                 </Link>
             )}
 
-            {/* Footer */}
+            
             <footer id="footer" className="mt-20 border-t border-white/[0.08] bg-surface-raised">
                 <div className="mx-auto max-w-[1400px] px-8 py-12 md:px-16">
-                    {/* Navigation */}
+                    
                     <nav className="flex flex-wrap justify-center gap-8 md:gap-12">
                         <Link href={route('portfolio.index')} className="text-lg text-white/60 transition hover:text-white">Портфолио</Link>
                         <Link href={route('services.index')} className="text-lg text-white/60 transition hover:text-white">Услуги</Link>
@@ -135,7 +135,7 @@ export default function SiteLayout({ children }: PropsWithChildren) {
                         <Link href={route('booking.create')} className="text-lg text-white/60 transition hover:text-white">Бронирование</Link>
                     </nav>
 
-                    {/* Contacts */}
+                    
                     <div className="mt-10 flex flex-col items-center justify-between gap-6 md:flex-row">
                         <div className="flex flex-col gap-2 text-center md:text-left">
                             <div className="flex items-center gap-3">
@@ -152,7 +152,7 @@ export default function SiteLayout({ children }: PropsWithChildren) {
                             </div>
                         </div>
 
-                        {/* Social */}
+                        
                         <div className="flex gap-4">
                             {site.vk && (
                                 <a href={site.vk} target="_blank" rel="noopener noreferrer" className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-white/50 transition hover:border-brand hover:text-brand">
@@ -167,7 +167,7 @@ export default function SiteLayout({ children }: PropsWithChildren) {
                         </div>
                     </div>
 
-                    {/* Copyright */}
+                    
                     <div className="mt-10 border-t border-white/[0.06] pt-6 text-center">
                         <p className="font-mono text-xs text-white/30">
                             &copy; {new Date().getFullYear()} {site.title ?? 'ZAYNAP YAMAN'}. Все права защищены.

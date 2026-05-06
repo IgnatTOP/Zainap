@@ -13,12 +13,8 @@ class CheckoutAccountService
 {
     public function __construct(
         private readonly CartResolver $cartResolver,
-    ) {
-    }
+    ) {}
 
-    /**
-     * @param  array{customer_name:string,customer_phone:string,customer_email:string}  $customerData
-     */
     public function resolve(Request $request, array $customerData): CheckoutAccountResult
     {
         if ($request->user()) {

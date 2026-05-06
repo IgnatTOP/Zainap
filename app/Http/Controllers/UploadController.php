@@ -23,7 +23,7 @@ class UploadController extends Controller
         $path = $request->file('file')->store($folder, 'public');
 
         return response()->json([
-            'path' => '/storage/' . $path,
+            'path' => '/storage/'.$path,
             'name' => $request->file('file')->getClientOriginalName(),
             'size' => $request->file('file')->getSize(),
         ]);

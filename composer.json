@@ -1,9 +1,9 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "zaynap-yaman/studio",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
-    "keywords": ["laravel", "framework"],
+    "description": "Сайт фотографа ZAYNAP YAMAN с портфолио, бронированием, магазином и личным кабинетом.",
+    "keywords": ["photography", "portfolio", "booking", "laravel", "inertia"],
     "license": "MIT",
     "require": {
         "php": "^8.3",

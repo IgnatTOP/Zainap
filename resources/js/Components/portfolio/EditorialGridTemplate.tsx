@@ -15,7 +15,7 @@ export default function EditorialGridTemplate({ project, onImageClick }: Props) 
 
     return (
         <div>
-            {/* Cinematic Hero — full bleed with cover image */}
+            
             <section className="relative min-h-[85vh] overflow-hidden">
                 <img
                     src={project.cover_image}
@@ -50,7 +50,7 @@ export default function EditorialGridTemplate({ project, onImageClick }: Props) 
                 </div>
             </section>
 
-            {/* Editorial intro text */}
+            
             <ScrollReveal animation="fade-up">
             <section className="mx-auto max-w-[1400px] px-8 py-20 md:px-16">
                 <div className="grid gap-16 lg:grid-cols-12">
@@ -72,14 +72,13 @@ export default function EditorialGridTemplate({ project, onImageClick }: Props) 
             </section>
             </ScrollReveal>
 
-            {/* Asymmetric editorial grid */}
+            
             <section className="mx-auto max-w-[1400px] px-8 pb-20 md:px-16">
                 <div className="space-y-4">
-                    {/* Pattern repeats every 6 images */}
+                    
                     {images.map((image, index) => {
                         const patternIndex = index % 6;
 
-                        // Row 1: One big left + one tall right
                         if (patternIndex === 0) {
                             const next = images[index + 1];
                             return (
@@ -118,7 +117,6 @@ export default function EditorialGridTemplate({ project, onImageClick }: Props) 
                             );
                         }
 
-                        // Row 2: Three equal columns
                         if (patternIndex === 2) {
                             const next1 = images[index + 1];
                             const next2 = images[index + 2];
@@ -167,7 +165,6 @@ export default function EditorialGridTemplate({ project, onImageClick }: Props) 
                             );
                         }
 
-                        // Row 3: Full width cinematic
                         if (patternIndex === 5) {
                             return (
                                 <ScrollReveal key={image.id} animation="fade-up">
@@ -188,7 +185,6 @@ export default function EditorialGridTemplate({ project, onImageClick }: Props) 
                             );
                         }
 
-                        // Skip images already rendered in groups
                         return null;
                     })}
                 </div>
@@ -231,7 +227,7 @@ function EditorialImage({
             />
             <div className="absolute inset-0 bg-black/0 transition duration-500 group-hover:bg-black/20" />
 
-            {/* Corner number */}
+            
             <div
                 className="absolute bottom-4 right-4 flex h-8 items-center rounded-full px-3 text-xs font-mono opacity-0 backdrop-blur-md transition duration-300 group-hover:opacity-100"
                 style={{ background: `${accent}30`, color: accent }}
@@ -239,7 +235,7 @@ function EditorialImage({
                 {String(index + 1).padStart(2, '0')}/{String(total).padStart(2, '0')}
             </div>
 
-            {/* Expand icon */}
+            
             <div className="absolute inset-0 flex items-center justify-center opacity-0 transition duration-300 group-hover:opacity-100">
                 <div className="flex h-14 w-14 items-center justify-center rounded-full bg-white/10 backdrop-blur-sm">
                     <Expand size={22} className="text-white" />

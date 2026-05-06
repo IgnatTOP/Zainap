@@ -42,7 +42,7 @@ export default function PortfolioShow({ project, related }: { project: Portfolio
 
             {renderTemplate()}
 
-            {/* Related projects — shared across all templates */}
+            
             <section className="mx-auto max-w-[1400px] px-8 pb-16 pt-8 md:px-16">
                 <div className="mb-8 flex items-center justify-between">
                     <h2 className="text-2xl">Похожие проекты</h2>
@@ -75,7 +75,7 @@ export default function PortfolioShow({ project, related }: { project: Portfolio
                 </div>
             </section>
 
-            {/* Fullscreen Lightbox */}
+            
             <Lightbox
                 images={galleryImages}
                 initialIndex={lightboxIndex}

@@ -61,7 +61,7 @@ function intervalOverlapsBusy(startMin: number, endMin: number, busy: BusyInterv
     return false;
 }
 
-/** Старты с шагом SLOT_STEP_MIN, при которых весь блок [start, start+duration) свободен и укладывается до 21:00. */
+
 function freeStartTimes(durationMinutes: number, busy: BusyInterval[]): string[] {
     const out: string[] = [];
     const maxStart = WORK_END_MIN - durationMinutes;
@@ -201,7 +201,7 @@ export default function BookingCreate({ services, userProfile }: { services: Ser
                 <h1 className="mt-6 text-heading">Бронирование съёмки</h1>
                 </ScrollReveal>
 
-                {/* Step indicator */}
+                
                 <div className="mt-10 flex items-center gap-1">
                     {STEPS.map((s, i) => (
                         <div key={i} className="flex items-center gap-1">
@@ -231,7 +231,7 @@ export default function BookingCreate({ services, userProfile }: { services: Ser
 
                 <ScrollReveal animation="fade-up" delay={200}>
                 <div className="mt-8 grid gap-8 lg:grid-cols-[1.05fr_0.95fr]">
-                    {/* Form area */}
+                    
                     <Card>
                         <CardContent className="space-y-6">
                             {(form.errors.shoot_time || form.errors.shoot_date) && (
@@ -255,7 +255,7 @@ export default function BookingCreate({ services, userProfile }: { services: Ser
                                 </div>
                             )}
 
-                            {/* Step 0: Service */}
+                            
                             {step === 0 && (
                                 <div className="space-y-5">
                                     <h2 className="text-2xl">Выберите тариф</h2>
@@ -293,7 +293,7 @@ export default function BookingCreate({ services, userProfile }: { services: Ser
                                 </div>
                             )}
 
-                            {/* Step 1: Contact info */}
+                            
                             {step === 1 && (
                                 <div className="space-y-5">
                                     <h2 className="text-2xl">Контактные данные</h2>
@@ -332,7 +332,7 @@ export default function BookingCreate({ services, userProfile }: { services: Ser
                                 </div>
                             )}
 
-                            {/* Step 2: Date & time */}
+                            
                             {step === 2 && (
                                 <div className="space-y-6">
                                     <h2 className="text-2xl">Дата и время съёмки</h2>
@@ -437,7 +437,7 @@ export default function BookingCreate({ services, userProfile }: { services: Ser
                                 </div>
                             )}
 
-                            {/* Step 3: Details & references */}
+                            
                             {step === 3 && (
                                 <div className="space-y-5">
                                     <h2 className="text-2xl">Детали и референсы</h2>
@@ -474,7 +474,7 @@ export default function BookingCreate({ services, userProfile }: { services: Ser
                                 </div>
                             )}
 
-                            {/* Step 4: Confirmation */}
+                            
                             {step === 4 && currentService && (
                                 <div className="space-y-5">
                                     <h2 className="text-2xl">Подтверждение</h2>
@@ -544,7 +544,7 @@ export default function BookingCreate({ services, userProfile }: { services: Ser
                                 </div>
                             )}
 
-                            {/* Navigation */}
+                            
                             <div className="flex items-center justify-between border-t border-white/[0.06] pt-5">
                                 {step > 0 ? (
                                     <Button variant="ghost" onClick={goBack}>
@@ -565,7 +565,7 @@ export default function BookingCreate({ services, userProfile }: { services: Ser
                         </CardContent>
                     </Card>
 
-                    {/* Side info */}
+                    
                     <div className="space-y-6">
                         {currentService && (
                             <Card className="bg-surface-raised">

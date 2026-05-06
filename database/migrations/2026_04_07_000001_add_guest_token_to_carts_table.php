@@ -39,10 +39,15 @@ return new class extends Migration
         }
 
         Schema::table('carts', function (Blueprint $table) {
+            $table->dropForeign(['user_id']);
             $table->dropUnique('carts_user_id_unique');
-            $table->foreignId('user_id')->nullable()->change();
+        });
+
+        Schema::table('carts', function (Blueprint $table) {
+            $table->unsignedBigInteger('user_id')->nullable()->change();
             $table->string('guest_token')->nullable()->unique()->after('user_id');
             $table->unique('user_id');
+            $table->foreign('user_id')->references('id')->on('users')->cascadeOnDelete();
         });
     }
 
@@ -77,11 +82,16 @@ return new class extends Migration
         }
 
         Schema::table('carts', function (Blueprint $table) {
+            $table->dropForeign(['user_id']);
             $table->dropUnique(['guest_token']);
             $table->dropUnique(['user_id']);
             $table->dropColumn('guest_token');
-            $table->foreignId('user_id')->nullable(false)->change();
+        });
+
+        Schema::table('carts', function (Blueprint $table) {
+            $table->unsignedBigInteger('user_id')->nullable(false)->change();
             $table->unique('user_id');
+            $table->foreign('user_id')->references('id')->on('users')->cascadeOnDelete();
         });
     }
 };

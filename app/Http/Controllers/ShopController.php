@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Enums\ShopOrderStatus;
 use App\Enums\PaymentStatus;
+use App\Enums\ShopOrderStatus;
 use App\Models\Cart;
 use App\Models\CartItem;
 use App\Models\Payment;
@@ -25,8 +25,7 @@ class ShopController extends Controller
     public function __construct(
         private readonly CartResolver $cartResolver,
         private readonly CheckoutAccountService $checkoutAccountService,
-    ) {
-    }
+    ) {}
 
     public function index(): Response
     {

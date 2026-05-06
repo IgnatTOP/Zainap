@@ -68,7 +68,7 @@ class PortfolioProjectController extends Controller
         ]);
 
         DB::transaction(function () use ($validated, $project) {
-            $record = $project ?? new PortfolioProject();
+            $record = $project ?? new PortfolioProject;
 
             $record->fill([
                 'title' => $validated['title'],

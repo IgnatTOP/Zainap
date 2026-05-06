@@ -14,16 +14,16 @@ createServer((page) =>
         resolve: (name) =>
             resolvePageComponent(
                 `./Pages/${name}.tsx`,
-                import.meta.glob('./Pages/**/*.tsx'),
+                import.meta.glob('./Pages*.tsx'),
             ),
         setup: ({ App, props }) => {
-            /* eslint-disable */
+            
             (global as { route?: unknown }).route = ((name: string, params?: unknown, absolute?: boolean) =>
                 route(name as never, params as never, absolute, {
                     ...page.props.ziggy,
                     location: new URL(page.props.ziggy.location),
                 })) as unknown;
-            /* eslint-enable */
+            
 
             return <App {...props} />;
         },

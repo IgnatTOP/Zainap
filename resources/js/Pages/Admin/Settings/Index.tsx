@@ -35,7 +35,7 @@ export default function AdminSettingsIndex({
                 }}
                 className="space-y-6"
             >
-                {/* Basic info */}
+                
                 <div className="rounded-2xl border border-white/[0.06] bg-surface-raised overflow-hidden stagger-item" style={{ animationDelay: '0ms' }}>
                     <div className="h-0.5 bg-gradient-to-r from-brand/40 to-transparent" />
                     <div className="p-6 space-y-5">
@@ -61,7 +61,7 @@ export default function AdminSettingsIndex({
                     </div>
                 </div>
 
-                {/* Contacts */}
+                
                 <div className="rounded-2xl border border-white/[0.06] bg-surface-raised overflow-hidden stagger-item" style={{ animationDelay: '80ms' }}>
                     <div className="h-0.5 bg-gradient-to-r from-violet-500/40 to-transparent" />
                     <div className="p-6 space-y-5">
@@ -101,7 +101,7 @@ export default function AdminSettingsIndex({
                     </div>
                 </div>
 
-                {/* Modules */}
+                
                 <div className="rounded-2xl border border-white/[0.06] bg-surface-raised overflow-hidden stagger-item" style={{ animationDelay: '160ms' }}>
                     <div className="h-0.5 bg-gradient-to-r from-emerald-500/40 to-transparent" />
                     <div className="p-6 space-y-5">

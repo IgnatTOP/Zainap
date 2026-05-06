@@ -48,7 +48,7 @@ function OrderRow({ order, index }: { order: ShopOrder; index: number }) {
             className="stagger-item glow-hover rounded-2xl border border-white/[0.06] bg-surface-raised overflow-hidden transition-all"
             style={{ animationDelay: `${index * 60}ms` }}
         >
-            {/* Colored accent strip */}
+            
             <div className={`h-0.5 ${
                 order.status === 'completed' ? 'bg-emerald-500/40' :
                 order.status === 'cancelled' ? 'bg-red-500/40' :
@@ -56,7 +56,7 @@ function OrderRow({ order, index }: { order: ShopOrder; index: number }) {
                 'bg-amber-500/30'
             }`} />
 
-            {/* Main row */}
+            
             <div className="px-6 py-4">
                 <div className="flex items-center justify-between gap-4">
                     <div className="flex items-center gap-3">
@@ -84,11 +84,11 @@ function OrderRow({ order, index }: { order: ShopOrder; index: number }) {
                     </div>
                 </div>
 
-                {/* Expandable details */}
+                
                 <div className={`collapsible-body ${expanded ? 'open' : ''}`}>
                     <div>
                         <div className="mt-4 space-y-4">
-                            {/* Item list */}
+                            
                             <div className="rounded-xl bg-white/[0.02] p-4">
                                 <div className="space-y-2">
                                     {order.items.map((item) => (
@@ -118,7 +118,7 @@ function OrderRow({ order, index }: { order: ShopOrder; index: number }) {
                                 </div>
                             </div>
 
-                            {/* Extra info */}
+                            
                             <p className="text-[12px] text-white/35">
                                 Оплата: {shopOrderPaymentMethodLabel(order.payment_method)}
                             </p>
@@ -136,7 +136,7 @@ function OrderRow({ order, index }: { order: ShopOrder; index: number }) {
                                 <p className="text-[11px] text-white/20">{order.customer_email}</p>
                             )}
 
-                            {/* Status update form */}
+                            
                             <form
                                 onSubmit={(e) => {
                                     e.preventDefault();

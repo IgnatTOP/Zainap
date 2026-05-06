@@ -44,7 +44,6 @@ export default function AnimatedCounter({
             const elapsed = currentTime - startTime;
             const progress = Math.min(elapsed / dur, 1);
 
-            // ease-out cubic
             const eased = 1 - Math.pow(1 - progress, 3);
             const current = Math.round(start + (end - start) * eased);
 

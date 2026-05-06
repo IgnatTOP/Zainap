@@ -100,7 +100,7 @@ export default function SortableImageGrid({ images, onChange }: SortableImageGri
                 </DragOverlay>
             </DndContext>
 
-            {/* Focal point editor for selected image */}
+            
             {focalIndex !== null && images[focalIndex] && (
                 <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-4">
                     <p className="mb-3 text-sm text-white/60">
@@ -160,7 +160,7 @@ function SortableImageCard({
                 style={{ objectPosition: `${image.focal_x}% ${image.focal_y}%` }}
             />
 
-            {/* Drag handle */}
+            
             <button
                 {...attributes}
                 {...listeners}
@@ -169,12 +169,12 @@ function SortableImageCard({
                 <GripVertical size={12} />
             </button>
 
-            {/* Index badge */}
+            
             <span className="absolute bottom-1 left-1 font-mono text-[9px] text-white/50 drop-shadow">
                 {index + 1}
             </span>
 
-            {/* Focal point button */}
+            
             <button
                 type="button"
                 onClick={onFocalClick}
@@ -183,7 +183,7 @@ function SortableImageCard({
                 <Crosshair size={10} />
             </button>
 
-            {/* Remove button */}
+            
             <button
                 type="button"
                 onClick={onRemove}

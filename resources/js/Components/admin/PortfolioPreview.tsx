@@ -92,7 +92,7 @@ export default function PortfolioPreview({
 
     return (
         <div className="space-y-3">
-            {/* Zoom controls */}
+            
             <div className="flex items-center gap-2">
                 <button
                     type="button"
@@ -113,9 +113,9 @@ export default function PortfolioPreview({
                 </button>
             </div>
 
-            {/* Browser-like frame */}
+            
             <div className="overflow-hidden rounded-xl border border-white/[0.08]">
-                {/* Chrome bar */}
+                
                 <div className="flex items-center gap-2 border-b border-white/[0.06] bg-white/[0.03] px-4 py-2">
                     <div className="flex gap-1.5">
                         <div className="h-2.5 w-2.5 rounded-full bg-white/10" />
@@ -127,7 +127,7 @@ export default function PortfolioPreview({
                     </div>
                 </div>
 
-                {/* Preview viewport */}
+                
                 <div
                     className="overflow-auto bg-black"
                     style={{ maxHeight: 550 }}

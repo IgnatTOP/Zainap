@@ -38,7 +38,7 @@ export default function CartPage({ cart }: { cart: Cart }) {
                 </div>
 
                 <div className="grid gap-8 lg:grid-cols-[1fr_0.9fr]">
-                    {/* Cart items */}
+                    
                     <div className="space-y-4">
                         {cart.items.length === 0 && (
                             <Card>
@@ -97,7 +97,7 @@ export default function CartPage({ cart }: { cart: Cart }) {
                         ))}
                     </div>
 
-                    {/* Order form */}
+                    
                     <Card>
                         <CardContent>
                             <form

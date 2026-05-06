@@ -1,4 +1,4 @@
-import { Children, cloneElement, isValidElement, ReactNode, CSSProperties } from 'react';
+import { Children, cloneElement, createElement, isValidElement, ReactNode, CSSProperties } from 'react';
 import useScrollReveal from '@/hooks/useScrollReveal';
 
 interface StaggerGroupProps {
@@ -36,10 +36,5 @@ export default function StaggerGroup({
         });
     });
 
-    return (
-        // @ts-expect-error dynamic tag
-        <Tag ref={ref} className={className}>
-            {styledChildren}
-        </Tag>
-    );
+    return createElement(Tag, { ref, className }, styledChildren);
 }
